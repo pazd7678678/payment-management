@@ -29,7 +29,7 @@ public class PaymentServiceImpl implements PaymentService {
         payment.setCurrency(request.currency());
         payment.setCreatedAt(LocalDateTime.now());
         payment.setState(PaymentState.PENDING);
-        Optional<Payment> save = repository.save(payment);
+        Payment  save = repository.save(payment);
         return mapToResponse(save);
     }
 
@@ -37,8 +37,8 @@ public class PaymentServiceImpl implements PaymentService {
     @Override
     @Transactional(readOnly = true)
     public PaymentResponse getPaymentByRequestId(String requestId) {
-        Optional<Payment> payment = repository.findByRequestId(requestId);
-        if (payment.isEmpty()) {
+        Payment payment = repository.findByRequestId(requestId);
+        if (payment.equals(null)) {
             throw new IllegalArgumentException("Payment Not found");
 
         }
@@ -47,14 +47,14 @@ public class PaymentServiceImpl implements PaymentService {
 
 
 
-    private PaymentResponse mapToResponse(Optional<Payment> payment) {
+    private PaymentResponse mapToResponse(Payment payment) {
         return new PaymentResponse(
-                payment.get().getId(),
-                payment.get().getRequestId(),
-                payment.get().getAmount(),
-                payment.get().getCurrency(),
-                payment.get().getState(),
-                payment.get().getCreatedAt()
+                payment.getId(),
+                payment.getRequestId(),
+                payment.getAmount(),
+                payment.getCurrency(),
+                payment.getState(),
+                payment.getCreatedAt()
         );
     }
 }
