@@ -17,16 +17,18 @@ public class Payment {
     private String requestId;
     @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal amount;
-    @Column(nullable = false)
+    @Column(nullable = false , length = 3)
     private String currency;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private PaymentState state;
+    @Column(nullable = false , updatable = false)
     private LocalDateTime createdAt;
 
 
     @PrePersist
     public void prePersist() {
         createdAt = LocalDateTime.now();
+        state = PaymentState.PENDING;
     }
 }
