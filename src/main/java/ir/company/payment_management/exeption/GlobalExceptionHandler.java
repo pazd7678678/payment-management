@@ -4,6 +4,7 @@ import com.github.mfathi91.time.PersianDate;
 import com.github.mfathi91.time.PersianDateTime;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -85,6 +86,19 @@ public class GlobalExceptionHandler {
                 "timestamp",persianDate
         );
         return  ResponseEntity.badRequest().body(response);
+    }
+    @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
+    public ResponseEntity<Map<String , Object>> handleOptimisticLocking(
+            ObjectOptimisticLockingFailureException ex
+    ){
+        Map<String , Object> response = Map.of(
+                "message","Payment was modified by another request.please retry.",
+                "status",HttpStatus.CONFLICT.value(),
+                "timeStamp",persianDate
+        );
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(response);
     }
 
     public ResponseEntity<Map<String, Object>> handleGeneralException(

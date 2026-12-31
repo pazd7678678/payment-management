@@ -3,10 +3,9 @@ package ir.company.payment_management.entity;
 
 import ir.company.payment_management.enums.PaymentState;
 import jakarta.persistence.*;
-import org.springframework.data.annotation.Persistent;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "payments")
 public class Payment {
@@ -25,13 +24,17 @@ public class Payment {
     @Column(nullable = false , updatable = false)
     private LocalDateTime createdAt;
     @Version
+    @Column(nullable = false)
     private Long version;
 
 
     @PrePersist
     public void prePersist() {
         createdAt = LocalDateTime.now();
-        state = PaymentState.PENDING;
+    }
+
+    public Long getVersion() {
+        return version;
     }
 
     public String getRequestId() {
