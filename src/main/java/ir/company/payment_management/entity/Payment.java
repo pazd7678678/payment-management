@@ -24,6 +24,8 @@ public class Payment {
     private PaymentState state;
     @Column(nullable = false , updatable = false)
     private LocalDateTime createdAt;
+    @Version
+    private Long version;
 
 
     @PrePersist
