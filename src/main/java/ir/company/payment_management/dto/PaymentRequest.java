@@ -5,15 +5,16 @@ import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
 public record PaymentRequest(
-        @NotBlank
+        @NotBlank(message = "Request ID is required")
         String requestId,
 
-        @NotNull
-        @DecimalMin(value = "0.01")
+        @NotNull(message = "Amount is required")
+        @Positive(message = "Amount must be greater than zero")
         BigDecimal amount,
 
-        @NotBlank
-        @Size(min = 3, max = 3)
+        @NotBlank(message = "Currency is required")
+        @Pattern(regexp = "^[A-Z]{3}$",
+                message = "Currency must contain 3 uppercase letters")
         String currency
 
 
