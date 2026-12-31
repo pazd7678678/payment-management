@@ -9,19 +9,21 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/paymenys")
 public class PaymentController {
+
     private final PaymentService paymentService;
 
     public PaymentController(PaymentService paymentService) {
         this.paymentService = paymentService;
     }
 
+    @PostMapping()
     public PaymentResponse createPayment(@Valid @RequestBody
                                                  PaymentRequest request) {
 
         return paymentService.createPayment(request);
 
     }
-    @GetMapping("{/requestId}")
+    @GetMapping("/{id}")
     public  PaymentResponse getPayment(String requestId){
         return paymentService.getPaymentByRequestId(requestId);
     }

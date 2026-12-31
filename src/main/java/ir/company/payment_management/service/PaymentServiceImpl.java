@@ -5,11 +5,12 @@ import ir.company.payment_management.dto.PaymentResponse;
 import ir.company.payment_management.entity.Payment;
 import ir.company.payment_management.enums.PaymentState;
 import ir.company.payment_management.repository.PaymentRepository;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
-
+@Service
 public class PaymentServiceImpl implements PaymentService {
     private final PaymentRepository repository;
 
