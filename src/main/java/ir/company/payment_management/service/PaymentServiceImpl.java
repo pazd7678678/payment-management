@@ -6,8 +6,10 @@ import ir.company.payment_management.entity.Payment;
 import ir.company.payment_management.enums.PaymentState;
 import ir.company.payment_management.exeption.DuplicatePaymentException;
 import ir.company.payment_management.exeption.InvalidPaymentStateException;
+import ir.company.payment_management.exeption.OptimisticLockingException;
 import ir.company.payment_management.exeption.PaymentNotFoundException;
 import ir.company.payment_management.repository.PaymentRepository;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
@@ -63,6 +65,13 @@ public class PaymentServiceImpl implements PaymentService {
             throw new InvalidPaymentStateException("Payment state cannot be changed");
 
         payment.setState(newState);
+        try {
+            repository.flush();
+        }catch (ObjectOptimisticLockingFailureException e){
+            throw  new OptimisticLockingException(
+                    "Payment was modified by another transaction"
+            );
+        }
 
         return mapToResponse(payment);
     }

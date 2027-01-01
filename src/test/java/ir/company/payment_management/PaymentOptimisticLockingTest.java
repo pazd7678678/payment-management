@@ -4,6 +4,7 @@ import ir.company.payment_management.entity.Payment;
 import ir.company.payment_management.enums.PaymentState;
 import ir.company.payment_management.repository.PaymentRepository;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -24,7 +25,7 @@ public class PaymentOptimisticLockingTest {
     private PaymentRepository repository;
     @Autowired
     private PlatformTransactionManager platformTransactionManager;
-    @Autowired
+    @PersistenceContext
     private EntityManager entityManager;
 
 

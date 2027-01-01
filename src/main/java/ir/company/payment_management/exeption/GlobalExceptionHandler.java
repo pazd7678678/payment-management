@@ -87,7 +87,7 @@ public class GlobalExceptionHandler {
         );
         return  ResponseEntity.badRequest().body(response);
     }
-    @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
+    @ExceptionHandler(OptimisticLockingException.class)
     public ResponseEntity<Map<String , Object>> handleOptimisticLocking(
             ObjectOptimisticLockingFailureException ex
     ){
