@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/paymenys")
+@RequestMapping("/api/payments")
 public class PaymentController {
 
     private final PaymentService paymentService;
