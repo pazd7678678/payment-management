@@ -1,6 +1,9 @@
 package ir.company.payment_management;
 
+import ir.company.payment_management.dto.PaymentRequest;
+import ir.company.payment_management.dto.PaymentResponse;
 import ir.company.payment_management.repository.PaymentRepository;
+import ir.company.payment_management.service.PaymentService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -8,7 +11,10 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import java.math.BigDecimal;
+
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
@@ -17,8 +23,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class PaymentControllerIntegrationTest {
     @Autowired
     private MockMvc mockMvc;
+
     @Autowired
-    private PaymentRepository paymentRepository;
+    private PaymentService paymentService;
 
     /* connect to postgres */
     @Test
@@ -34,11 +41,51 @@ public class PaymentControllerIntegrationTest {
         mockMvc.perform(post("/api/payments")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
-                        .andExpect(status().isOk())
+                .andExpect(status().isOk())
                 .andExpect(jsonPath("$.requestId")
                         .value("API-TEST_1001-parisa"))
                 .andExpect(jsonPath("$.state")
                         .value("PENDING"));
+
+    }
+
+    @Test
+    void shouldGetPaymentThoughRestApi() throws Exception {
+        PaymentRequest request = new PaymentRequest(
+                "API-TEST_1002",
+                new BigDecimal("565"),
+                "IRR"
+        );
+        paymentService.createPayment(request);
+
+        mockMvc.perform(get("/api/payments/API-TEST_1002"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.requestId")
+                        .value("API-TEST_1002"))
+                .andExpect(jsonPath("$.amount")
+                        .value(565))
+                .andExpect(jsonPath("$.state")
+                        .value("PENDING"));
+
+    }
+
+    @Test
+    void shouldUpdatePaymentStateThroughRestApi() throws Exception {
+        PaymentRequest request = new PaymentRequest(
+                "API-TEST-1003",
+                new BigDecimal("7675"),
+                "IRR"
+        );
+        PaymentResponse response = paymentService.createPayment(request);
+        mockMvc.perform(put(
+                        "/api/payments/" + response.id() + "/status/SUCCESS"
+                ))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.requestId")
+                        .value("API-TEST-1003"))
+                .andExpect(jsonPath("$.state")
+                        .value("SUCCESS"));
+
 
     }
 }
