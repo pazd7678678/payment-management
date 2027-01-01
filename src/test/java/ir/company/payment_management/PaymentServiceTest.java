@@ -8,7 +8,6 @@ import ir.company.payment_management.exeption.DuplicatePaymentException;
 import ir.company.payment_management.exeption.InvalidPaymentStateException;
 import ir.company.payment_management.exeption.PaymentNotFoundException;
 import ir.company.payment_management.repository.PaymentRepository;
-import ir.company.payment_management.service.PaymentService;
 import ir.company.payment_management.service.PaymentServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,8 +21,7 @@ import static org.mockito.ArgumentMatchers.any;
 
 import java.math.BigDecimal;
 import java.util.Optional;
-
-import static org.hibernate.validator.internal.util.Contracts.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
