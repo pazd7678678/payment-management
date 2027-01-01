@@ -2,6 +2,7 @@ package ir.company.payment_management;
 
 import ir.company.payment_management.dto.PaymentRequest;
 import ir.company.payment_management.dto.PaymentResponse;
+import ir.company.payment_management.enums.PaymentState;
 import ir.company.payment_management.repository.PaymentRepository;
 import ir.company.payment_management.service.PaymentService;
 import org.junit.jupiter.api.Test;
@@ -87,5 +88,30 @@ public class PaymentControllerIntegrationTest {
                         .value("SUCCESS"));
 
 
+    }
+
+    @Test
+    void shouldReturn404WhenPaymentNotFound() throws Exception {
+        mockMvc.perform(get("/api/payments/NOT-EXIST-1001"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void shouldReturn400WhenPaymentStateIsInvalid() throws Exception {
+        PaymentRequest  request = new PaymentRequest(
+                "API-TEST-1004",
+                new BigDecimal("76734"),
+                "IRR"
+        );
+
+        PaymentResponse response = paymentService.createPayment(request);
+        paymentService.updatePaymentState(
+                response.id(),
+                PaymentState.SUCCESS
+        );
+
+        mockMvc.perform(
+                put("/api/payments/"+response.id()+"/status/CANCELLED")
+        ).andExpect(status().isBadRequest());
     }
 }
